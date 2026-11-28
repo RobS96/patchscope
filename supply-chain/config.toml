@@ -215,7 +215,7 @@ version = "1.0.5"
 criteria = "safe-to-deploy"
 
 [[exemptions.clap]]
-version = "4.6.7"
+version = "4.6.9"
 criteria = "safe-to-deploy"
 
 [[exemptions.clap_builder]]
@@ -223,7 +223,7 @@ version = "4.6.7"
 criteria = "safe-to-deploy"
 
 [[exemptions.clap_derive]]
-version = "4.6.7"
+version = "4.6.9"
 criteria = "safe-to-deploy"
 
 [[exemptions.clap_lex]]
@@ -589,7 +589,7 @@ version = "0.13.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.libc]]
-version = "0.2.190"
+version = "0.2.191"
 criteria = "safe-to-deploy"
 
 [[exemptions.libloading]]
@@ -1061,7 +1061,7 @@ version = "2.0.119"
 criteria = "safe-to-deploy"
 
 [[exemptions.syn]]
-version = "3.0.6"
+version = "3.0.10"
 criteria = "safe-to-deploy"
 
 [[exemptions.synstructure]]
@@ -1069,7 +1069,7 @@ version = "0.14.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.sysinfo]]
-version = "0.40.3"
+version = "0.40.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.tempfile]]
