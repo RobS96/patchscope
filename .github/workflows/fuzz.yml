@@ -46,6 +46,13 @@ jobs:
           workspaces: fuzz
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      # cargo-fuzz has no --locked: given a fuzz/Cargo.lock that no longer
+      # matches fuzz/Cargo.toml, `cargo fuzz run` re-resolves it on the runner,
+      # fuzzes a dependency set nobody reviewed, and the job stays green.
+      # Resolve with --locked first, so a stale lock fails here instead.
+      - name: Check fuzz/Cargo.lock is up to date
+        run: cargo +nightly metadata --locked --format-version 1 --manifest-path fuzz/Cargo.toml > /dev/null
+
       # The corpus libFuzzer grows is kept between runs (actions/cache, a
       # GitHub-owned action), so the weekly fifteen minutes start where the
       # last run stopped instead of from the seeds. Only runs on main save;
