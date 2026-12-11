@@ -12,12 +12,20 @@ fixes.
 
 ## Reporting a vulnerability
 
-Please report security issues **privately** through
+Report security issues **privately** through
 [GitHub private vulnerability reporting](https://github.com/RobS96/patchscope/security/advisories/new),
-not in a public issue. Include what you found, how to reproduce it, and
-the version (`patchscope --version`). You should get a first response
-within a week. Once a fix is released, the advisory is published with
-credit unless you prefer otherwise.
+never in a public issue, pull request or discussion. Include what you found,
+how to reproduce it and the version (`patchscope --version`).
+
+* **Acknowledgement** within 7 days.
+* **Assessment** (severity using CVSS v4.0, affected versions) within 14 days.
+* **Fix target**: 30 days for high and critical issues, 90 days otherwise,
+  coordinated with you.
+* **Disclosure**: a GitHub Security Advisory with a CVE identifier for any
+  confirmed vulnerability in a release, crediting you unless you prefer
+  otherwise. This follows coordinated vulnerability disclosure as described
+  in ISO/IEC 29147 and CISA's guidance; we will not take legal action against
+  good-faith research that follows this policy.
 
 ## What is in scope
 
