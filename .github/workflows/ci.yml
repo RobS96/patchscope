@@ -132,7 +132,9 @@ jobs:
       - name: The workspace on 1.95
         run: cargo +1.95 check --locked --workspace --all-targets
 
-  # One CycloneDX SBOM per crate and platform, shipped inside each archive.
+  # One CycloneDX 1.7 (ECMA-424 2nd edition) SBOM per crate and platform,
+  # shipped inside each archive and labelled TLP:CLEAR, because this
+  # repository is public.
   # Generated on every run rather than committed, so it always describes the
   # dependencies this build resolved. cargo-cyclonedx is not part of the
   # dependency set cargo-vet and cargo-deny gate, so it is built and run
@@ -151,15 +153,19 @@ jobs:
       - name: Generate
         run: |
           set -euo pipefail
-          cargo install --locked cargo-cyclonedx@0.5.9
+          cargo install --locked cargo-cyclonedx@0.5.10
           # The macOS archive is a universal binary; its SBOM is the arm64
           # one, as it was when the macOS runner generated it natively.
           while read -r label target <&3; do
-            cargo cyclonedx --format json --override-filename sbom --target "$target"
+            cargo cyclonedx --format json --spec-version 1.7 --override-filename sbom --target "$target"
             mkdir -p "sbom/$label"
             for crate in patchscope-core patchscope-cli patchscope-gui; do
-              mv "$crate/sbom.json" "sbom/$label/$crate.cdx.json"
-              jq -e '.bomFormat == "CycloneDX"' "sbom/$label/$crate.cdx.json" >/dev/null
+              f="sbom/$label/$crate.cdx.json"
+              mv "$crate/sbom.json" "$f"
+              jq '.metadata.distributionConstraints = {"tlp": "CLEAR"}' "$f" > "$f.tmp"
+              mv "$f.tmp" "$f"
+              jq -e '.bomFormat == "CycloneDX" and .specVersion == "1.7"
+                and .metadata.distributionConstraints.tlp == "CLEAR"' "$f" >/dev/null
             done
           done 3<<'TARGETS'
           linux-x86_64 x86_64-unknown-linux-gnu
