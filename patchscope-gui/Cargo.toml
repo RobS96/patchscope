@@ -34,7 +34,7 @@ eframe = { version = "0.37", default-features = false, features = [
 # would draw as empty boxes. This bundles egui's monochrome emoji fonts again,
 # as 0.36 did by default: no system-font lookup at run time, the same rendering
 # on every OS, and egui_kittest's missing-glyph panic stays on in the tests.
-egui = { version = "0.37", default-features = false, features = ["monochrome_emoji_fonts"] }
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
 
 # Windows also gets wgpu (Direct3D 12). It runs where OpenGL is missing or
 # too old (virtual machines, Remote Desktop, basic display drivers) by
